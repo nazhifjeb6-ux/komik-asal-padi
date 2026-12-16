@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <title>Asal Padi — Komik Digital Interaktif</title>
 <meta name="claude:search" content="Komik digital interaktif cerpen KOMSAS Tingkatan 1 'Asal Padi' dalam 10 babak dan 31 muka surat. Pembaca menekan butang untuk memaparkan bubble dialog satu demi satu, dengan muzik latar bernada klasik, kesan bunyi dan suara pencerita bagi setiap babak. Gaya buku hikayat Melayu lama: nila malam, merah songket dan emas.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Asal Padi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
 <meta name="theme-color" content="#191330">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,6 +332,88 @@
     .profil{grid-template-columns:1fr}
     .profil-kiri .gbr-lut{max-width:220px}
   }
+
+  /* =================== MUDAH ALIH + KONTRAS (versi 2) =================== */
+  html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+  *{-webkit-tap-highlight-color:transparent}
+  button{touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overscroll-behavior:none}
+  .ikon-btn{background:rgba(12,8,30,.88);border:1.5px solid var(--emas-terang);color:#ffe9a8;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:transform .12s,background .2s}
+  .ikon-btn:active{transform:scale(.93);background:rgba(212,165,72,.35)}
+  .ikon-btn .ik{font-size:1.05em;line-height:1}
+  .ikon-btn.rumah{border-color:#fff3c9;color:#fff3c9}
+  .btn{text-shadow:0 1px 0 rgba(255,255,255,.45);display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .btn.ghost{background:rgba(12,8,30,.85);color:#ffe9a8;border-color:var(--emas-terang);text-shadow:none}
+  .btn:active{filter:brightness(1.12)}
+  .kertas .butang-baris .btn.ghost,.profil-nav .btn.ghost{background:#fffaf0}
+  .petunjuk{color:#eadfc3}
+  .atas .tajuk-babak,.atas .label-babak{text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  .kemajuan{height:7px;background:rgba(255,255,255,.14)}
+  .kemajuan span{background:linear-gradient(90deg,#9b2a43,var(--emas-terang))}
+  .pentas > img,.gbr-lut img,.tamat-latar{filter:contrast(1.07) saturate(1.12)}
+  .tamat-latar{filter:blur(2px) contrast(1.07) saturate(1.12)}
+  .pentas{box-shadow:0 0 0 1px #000,0 18px 40px rgba(0,0,0,.6)}
+  .bubble{font-weight:700}
+  .bubble.narasi,.naratif{font-weight:600;color:#1d120b}
+  .panel-teks p,.sifat p,.kad-menu .ket{font-weight:600;color:#1d120b}
+  .label-sas,.sub-sas{font-weight:700}
+  .label-sas{color:#5a1426}.sub-sas{color:#6b4a10}
+  .gel{font-weight:700;color:#1d120b}
+  .kad-menu,.kad-watak,.senarai button{white-space:normal}
+  .petua-ios{margin:12px auto 0;max-width:460px;font-size:15px;line-height:1.4;color:#ffe9a8;background:rgba(12,8,30,.8);border:1px dashed var(--emas);border-radius:8px;padding:8px 12px}
+  .petua-ios[hidden]{display:none}
+
+  /* skrin rendah landskap: semua skrin muat dalam satu paparan, tiada tatal halaman */
+  @media (orientation:landscape) and (max-height:820px) and (min-width:560px){
+    html,body{height:100%;overflow:hidden}
+    .screen.active{height:100vh;height:100dvh;overflow:hidden}
+    #cover.active,#tamat.active{overflow:auto}
+    #sinopsis.active{padding:10px}
+    #sinopsis .kertas{max-height:100%;overflow:auto}
+    #reader .bawah{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto}
+    #reader .bawah .tengah{grid-column:1;grid-row:1}
+    #btnSebelum{grid-column:2;grid-row:1}
+    #btnSeterus{grid-column:1/-1;grid-row:2}
+    #reader .bawah .btn{font-size:14px;padding:7px 12px}
+    .ikon-btn{padding:5px 9px}
+    #sastera.active{display:flex}
+    #sastera .menu-grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);padding:4px}
+    .kad-menu{min-height:0}
+    .kad-menu .gbr-lut{aspect-ratio:auto;flex:1;min-height:40px}
+    .kad-menu .nama{margin-top:4px}
+    #sastera .butang-baris{margin-top:0}
+    .kemajuan-sas{font-size:13px}
+  }
+  @media (orientation:landscape) and (max-height:820px) and (max-width:1000px){
+    .ikon-btn .tx{display:none}
+    .ikon-btn{padding:5px 10px;font-size:16px}
+  }
+  @media (orientation:landscape) and (max-height:460px){
+    .titik-baris{display:none}
+    h1.tajuk{font-size:46px;margin:4px 0}
+    .bingkai{padding:12px 18px;outline-offset:3px}
+    .subtajuk{font-size:17px}
+    .kredit{margin-top:8px;font-size:13px}
+    #cover .butang-baris{margin-top:10px}
+    #cover .btn{padding:8px 16px;font-size:15px}
+    .kad-menu .no{display:none}
+    .kad-menu .ikon{width:34px;height:34px;font-size:18px}
+    .kad-menu .nama{font-size:15px}
+    .panel-sas{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+    .panel-teks h3{font-size:18px}
+    .panel-teks .naratif,.panel-teks p,.gel{font-size:14px}
+    .naratif{padding:6px 12px}
+    .sas-bawah .btn{padding:6px 14px;font-size:14px}
+    #elemen .atas{gap:6px}
+    .tamat-kiraan{font-size:13px}
+    .sas-kepala h2{font-size:24px}
+    .eyebrow{font-size:12px}
+    .profil{padding:10px;gap:10px}
+    .profil-kiri .gbr-lut{width:min(100%,calc((92dvh - 130px) * .8))}
+    .sifat{padding:7px 9px}
+    .sifat h4{font-size:15px}
+    .sifat p,.profil-kanan .naratif{font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -342,7 +428,9 @@
     <div class="butang-baris">
       <button class="btn" id="btnMula">Mula Membaca</button>
       <button class="btn ghost" id="btnSenaraiDepan">Senarai Babak</button>
+      <button class="btn ghost" id="btnSkrinDepan">⛶ Skrin Penuh</button>
     </div>
+    <div class="petua-ios" id="petuaIOS" hidden>Di iPhone, skrin penuh hanya boleh melalui ikon: tekan <b>Kongsi</b> <span aria-hidden="true">⇪</span> → <b>Tambah ke Skrin Utama</b>, kemudian buka komik daripada ikon itu.</div>
     <p class="kredit">Komik digital interaktif · Kumpulan 8 · KPR 3012<br>Sumber cerita: <i>Rampaisari Prosa Warisan</i> (1986)</p>
   </div>
 </section>
@@ -356,7 +444,7 @@
     <p>Pada suatu malam, dia ternampak tujuh bidadari mandi di sebuah kolam lalu naik ke kayangan melalui tangga pelangi. Dia nekad mengikut mereka dan memanjat pelangi selama tujuh hari tujuh malam. Di kayangan, dia menemui butiran berkilauan yang disangkanya emas — rupa-rupanya padi. Dia dijamu nasi yang amat lazat, tetapi dilarang membawa padi turun ke bumi.</p>
     <p>Dia pernah tertangkap ketika cuba mengambil padi, lalu dimaafkan dan ditugaskan menjaga padi yang dijemur. Akhirnya dia menyorokkan sebiji benih di dalam luka tumitnya, lolos daripada pemeriksaan penjaga, lalu pulang dan menanam benih itu di bumi. Padi pun tumbuh dan tersebar. Cerita ini juga menjelaskan mengapa tembolok burung pipit terletak di tengkuk — kerana ia cuba mencuri padi.</p>
     <div class="butang-baris">
-      <button class="btn" id="btnKeBabak1">Mula Babak 1 ▶</button>
+      <button class="btn" id="btnKeBabak1">Mula Babak 1 ❯</button>
       <button class="btn ghost" id="btnBalikDepan1">Muka Depan</button>
     </div>
   </div>
@@ -367,10 +455,11 @@
   <div class="atas">
     <span class="label-babak" id="labelBabak">BABAK 1</span>
     <span class="tajuk-babak" id="tajukBabak"></span>
-    <button class="ikon-btn" id="btnMuzik" aria-pressed="true" title="Muzik latar (M)">♪ Muzik</button>
-    <button class="ikon-btn" id="btnSuara" aria-pressed="true" title="Suara watak">🗣 Suara</button>
-    <button class="ikon-btn" id="btnSenarai">☰ Babak</button>
-    <button class="ikon-btn" id="btnSkrin">⛶ Skrin penuh</button>
+    <button class="ikon-btn rumah" id="btnRumah" aria-label="Laman Utama"><span class="ik" aria-hidden="true">⌂</span><span class="tx">Laman Utama</span></button>
+    <button class="ikon-btn" aria-label="Muzik" id="btnMuzik" aria-pressed="true" title="Muzik latar (M)"><span class="ik" aria-hidden="true">♪</span><span class="tx">Muzik</span></button>
+    <button class="ikon-btn" aria-label="Suara" id="btnSuara" aria-pressed="true" title="Suara watak"><span class="ik" aria-hidden="true">🗣</span><span class="tx">Suara</span></button>
+    <button class="ikon-btn" aria-label="Babak" id="btnSenarai"><span class="ik" aria-hidden="true">☰</span><span class="tx">Babak</span></button>
+    <button class="ikon-btn" aria-label="Skrin Penuh" id="btnSkrin"><span class="ik" aria-hidden="true">⛶</span><span class="tx">Skrin Penuh</span></button>
   </div>
   <div class="kemajuan"><span id="barKemajuan"></span></div>
   <div class="pentas" id="pentas">
@@ -380,11 +469,11 @@
   </div>
   <div class="dialog-area" id="dialogArea" aria-live="polite"></div>
   <div class="bawah">
-    <button class="btn ghost" id="btnSebelum">◀ Sebelum</button>
+    <button class="btn ghost" id="btnSebelum">❮ Sebelum</button>
     <div class="tengah">
-      <button class="ikon-btn" id="btnDengar">↻ Ulang suara</button>
+      <button class="ikon-btn" id="btnDengar" aria-label="Ulang suara"><span class="ik" aria-hidden="true">↻</span><span class="tx">Ulang suara</span></button>
     </div>
-    <button class="btn" id="btnSeterus">Dialog Seterusnya ▶</button>
+    <button class="btn" id="btnSeterus">Dialog Seterusnya ❯</button>
   </div>
 </section>
 
@@ -397,7 +486,7 @@
     <div class="tamat-garis"></div>
     <p class="tamat-ayat">Demikianlah asal usul padi di bumi kita — bermula daripada sebiji benih yang dibawa pulang dengan penuh pengorbanan oleh seorang anak yatim piatu.</p>
     <div class="butang-baris tamat-butang">
-      <button class="btn" id="btnKeSastera">Jom Terokai Elemen Sastera! ▶</button>
+      <button class="btn" id="btnKeSastera">Jom Terokai Elemen Sastera! ❯</button>
       <button class="btn ghost" id="btnBacaSemula">↺ Baca Semula</button>
       <button class="btn ghost" id="btnBalikDepan2">Muka Depan</button>
     </div>
@@ -425,16 +514,17 @@
   <div class="atas">
     <span class="label-babak" id="labelSas">BAHAGIAN 1</span>
     <span class="tajuk-babak" id="tajukSas"></span>
-    <button class="ikon-btn" id="btnKeMenu">☰ Menu Elemen Sastera</button>
-    <button class="ikon-btn" id="btnBacaSemula3">↺ Baca Semula Komik</button>
+    <button class="ikon-btn rumah" id="btnRumah2" aria-label="Laman Utama"><span class="ik" aria-hidden="true">⌂</span><span class="tx">Laman Utama</span></button>
+    <button class="ikon-btn" aria-label="Menu Elemen Sastera" id="btnKeMenu"><span class="ik" aria-hidden="true">☰</span><span class="tx">Menu Elemen Sastera</span></button>
+    <button class="ikon-btn" aria-label="Baca Semula Komik" id="btnBacaSemula3"><span class="ik" aria-hidden="true">↺</span><span class="tx">Baca Semula Komik</span></button>
   </div>
   <div class="kemajuan"><span id="barElemen"></span></div>
   <div class="titik-baris" id="titikSas" aria-label="Penunjuk kemajuan"></div>
   <div class="sas-pentas" id="sasPentas" aria-live="polite"></div>
   <div class="sas-bawah">
-    <button class="btn ghost" id="btnSasSebelum">◀ Sebelumnya</button>
+    <button class="btn ghost" id="btnSasSebelum">❮ Sebelumnya</button>
     <span class="tamat-kiraan" style="opacity:1" id="kiraanSas"></span>
-    <button class="btn" id="btnSasSeterus">Seterusnya ▶</button>
+    <button class="btn" id="btnSasSeterus">Seterusnya ❯</button>
   </div>
 </section>
 
@@ -1319,12 +1409,18 @@ const Bunyi = (() => {
       o.type = 'sine'; o.frequency.setValueAtTime(3200, t + d); o.frequency.exponentialRampToValueAtTime(4600, t + d + 0.07);
       g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.18, t + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.1);
       o.connect(g); g.connect(sfxGain); o.start(t + d); o.stop(t + d + 0.12); }); },
+    klik() { const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.05);
+      f.type = 'highpass'; f.frequency.value = 400;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + 0.1); },
     air() { const t = ctx.currentTime, s = hingar(1.2), f = ctx.createBiquadFilter(), g = ctx.createGain();
       f.type = 'lowpass'; f.frequency.value = 900; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
       s.connect(f); f.connect(g); g.connect(sfxGain); s.start(t); }
   };
   function main(nama) { if (!ctx || !SFX[nama]) return; try { SFX[nama](); } catch (e) {} }
-  return { mulaMuzik, setMuzik, redam, main };
+  function sedia() { init(); if (ctx.state !== 'running') ctx.resume(); }
+  return { mulaMuzik, setMuzik, redam, main, sedia };
 })();
 
 /* ---------- suara watak: satu fail bagi setiap baris, dimainkan berturut ---------- */
@@ -1504,10 +1600,10 @@ function kemasButang() {
   const m = MUKA[mukaKini], baki = m.dialog.length - dialogKini;
   const btn = $('btnSeterus');
   btn.classList.toggle('menunggu', baki > 0);
-  if (baki > 0) btn.textContent = `Dialog Seterusnya ▶ (${dialogKini + 1}/${m.dialog.length})`;
-  else btn.textContent = mukaKini === MUKA.length - 1 ? 'Tamat ▶' : 'Muka Seterusnya ▶';
+  if (baki > 0) btn.textContent = `Dialog Seterusnya ❯ ${dialogKini + 1}/${m.dialog.length}`;
+  else btn.textContent = mukaKini === MUKA.length - 1 ? 'Tamat ❯' : 'Muka Seterusnya ❯';
   $('btnSebelum').disabled = mukaKini === 0 && dialogKini === 0;
-  $('btnSebelum').textContent = dialogKini > 0 ? '◀ Dialog Sebelum' : '◀ Muka Sebelum';
+  $('btnSebelum').textContent = dialogKini > 0 ? '❮ Dialog Sebelum' : '❮ Muka Sebelum';
 }
 
 function seterusnya() {
@@ -1833,9 +1929,9 @@ function bukaProfil(i) {
     kanan.appendChild(d);
   });
   kanan.insertAdjacentHTML('beforeend', `<div class="profil-nav">
-    <button class="btn ghost" data-p="-1" ${i === 0 ? 'disabled' : ''}>◀ Watak Sebelumnya</button>
+    <button class="btn ghost" data-p="-1" ${i === 0 ? 'disabled' : ''}>❮ Watak Sebelumnya</button>
     <button class="btn ghost" data-p="0">Tutup Kad</button>
-    <button class="btn" data-p="1">${i === WATAK.length - 1 ? 'Bahagian Seterusnya ▶' : 'Watak Seterusnya ▶'}</button></div>`);
+    <button class="btn" data-p="1">${i === WATAK.length - 1 ? 'Bahagian Seterusnya ❯' : 'Watak Seterusnya ❯'}</button></div>`);
   kanan.querySelectorAll('.profil-nav button').forEach(b => b.onclick = () => {
     const p = +b.dataset.p;
     if (!p) return tutupProfil();
@@ -1871,7 +1967,7 @@ function kemasSas() {
     : `Panel ${panelKini + 1} / ${n}`;
   const akhir = sasKini === 'watak' ? watakKini === n - 1 : panelKini === n - 1;
   const btn = $('btnSasSeterus');
-  btn.textContent = !akhir ? 'Seterusnya ▶' : sasKini === 'pengajaran' ? 'Kembali ke Menu ▶' : 'Bahagian Seterusnya ▶';
+  btn.textContent = !akhir ? 'Seterusnya ❯' : sasKini === 'pengajaran' ? 'Kembali ke Menu ❯' : 'Bahagian Seterusnya ❯';
   btn.classList.toggle('menunggu', akhir);
 }
 function bahagianSeterusnya() {
@@ -1918,9 +2014,29 @@ function skrinPenuhLandskap() {
   } else kunci();
 }
 if (sentuh) {
-  document.addEventListener('click', e => { if (e.target.closest('button')) skrinPenuhLandskap(); }, true);
+  document.addEventListener('click', e => { if (e.target.id !== 'btnSkrin') skrinPenuhLandskap(); }, true);
 }
 $('btnPutar').onclick = skrinPenuhLandskap;
+$('btnSkrinDepan').onclick = skrinPenuhLandskapPaksa;
+function skrinPenuhLandskapPaksa() { const d = document.documentElement; if (d.requestFullscreen || d.webkitRequestFullscreen) skrinPenuhLandskap(); else $('petuaIOS').hidden = false; }
+// iPhone/iPod Safari tiada Fullscreen API: tunjuk cara "Tambah ke Skrin Utama" (kecuali sudah dibuka sebagai apl)
+const iOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const apl = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+if (iOS && !apl && !document.documentElement.webkitRequestFullscreen) $('petuaIOS').hidden = false;
+if (apl) $('btnSkrinDepan').hidden = true;
+
+/* laman utama semula */
+function keLamanUtama() { Suara.henti(); hentiKiraTamat(); tutupProfil(true); $('lapisanSenarai').classList.remove('buka'); tunjuk('cover'); }
+$('btnRumah').onclick = $('btnRumah2').onclick = keLamanUtama;
+
+/* bunyi klik untuk setiap butang yang ditekan */
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('button')) return;
+  Bunyi.sedia(); Bunyi.main('klik');
+}, true);
+
+/* zum dua kali tekan dihalang oleh touch-action: manipulation (CSS); cubit-zum dihalang di sini */
+document.addEventListener('gesturestart', e => e.preventDefault());
 </script>
 </body>
 </html>
